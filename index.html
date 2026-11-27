@@ -256,8 +256,9 @@ function mostrar() {
   area.querySelectorAll('[data-alt]').forEach(b => b.onclick = () => { const k = b.dataset.alt; rascunho[k] = !rascunho[k]; b.classList.toggle('on', rascunho[k]); });
   area.querySelectorAll('[data-et]').forEach(b => b.onclick = () => b.classList.toggle('on'));
   area.querySelectorAll('.notas button').forEach(b => b.onclick = () => darNota(p, +b.dataset.n));
-  document.getElementById('volta').onclick = () => { if (pos > 0) { pos--; mostrar(); } };
-  document.getElementById('pula').onclick = () => { pos++; mostrar(); };
+  const yNotas = () => { const x = document.querySelector('.notas'); return x ? x.getBoundingClientRect().top : null; };
+  document.getElementById('volta').onclick = () => { if (pos > 0) { const y = yNotas(); pos--; mostrar(); manterLugar(y); } };
+  document.getElementById('pula').onclick = () => { const y = yNotas(); pos++; mostrar(); manterLugar(y); };
   document.getElementById('desfaz').onclick = desfazer;
 }
 
@@ -274,7 +275,19 @@ function darNota(p, nota) {
   // (7) a cada 20 notas, uma rodada rápida
   const total = Object.keys(notas).length;
   if (total - ultimoTrio >= 20) { ultimoTrio = total; gravar('trio', total); telaEspecial = 'trio'; }
-  salvar(); mostrar(); window.scrollTo(0, 0);
+  // a página NÃO sobe: os botões de nota ficam no mesmo lugar da tela (embaixo do dedo) e a piada nova aparece logo acima
+  const antes = document.querySelector('.notas');
+  const y = antes ? antes.getBoundingClientRect().top : null;
+  salvar(); mostrar();
+  manterLugar(y);
+}
+
+function manterLugar(y) {
+  const depois = document.querySelector('.notas');
+  if (y === null || !depois) return;
+  window.scrollBy({ top: depois.getBoundingClientRect().top - y, behavior: 'instant' });
+  const h = document.querySelector('.humorado');          // se a piada nova ficou acima da tela, desce o mínimo para mostrá-la
+  if (h && h.getBoundingClientRect().top < 8) window.scrollBy({ top: h.getBoundingClientRect().top - 8, behavior: 'instant' });
 }
 
 function desfazer() {   // (3)
