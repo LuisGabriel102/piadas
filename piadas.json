@@ -3112,5 +3112,181 @@
 "estilo": "intel-literal",
 "base": "dq2-009",
 "antes": "dq2-009"
+},
+{
+"id": "r5-bg2-48478",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Tanar'ri",
+"en": "Despair, mortal, for you have disturbed my rest.",
+"normal": "Desespere-se, mortal, pois você perturbou o meu descanso.",
+"humorado": "Desespere-se, mortal, pois você perturbou o meu descanso. Mil anos dormindo, e quem me acorda é alguém de olho no meu baú.",
+"tipo": "rodada5-bg",
+"estilo": "p2-nova",
+"base": "bg2-48478"
+},
+{
+"id": "r5-bg2-42975",
+"jogo": "Baldur's Gate II",
+"contexto": "resposta do jogador",
+"en": "Well, this should be fun to watch.",
+"normal": "Bem, isto deve ser divertido de assistir.",
+"humorado": "Bem, isto deve ser divertido de assistir. Aposto dez moedas em quem está apanhando.",
+"tipo": "rodada5-bg",
+"estilo": "p2-nova",
+"base": "bg2-42975"
+},
+{
+"id": "r5-bg2-67202",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Boy",
+"en": "If I had a sword, Balthazar would pay me to join his army!",
+"normal": "Se eu tivesse uma espada, o Balthazar me pagaria para entrar no exército dele!",
+"humorado": "Se eu tivesse uma espada, o Balthazar me pagaria para entrar no exército dele! A mamãe diz que ele paga até o enterro.",
+"tipo": "rodada5-bg",
+"estilo": "p2-nova",
+"base": "bg2-67202"
+},
+{
+"id": "r5-bg2-73948",
+"jogo": "Baldur's Gate II",
+"contexto": "resposta do jogador",
+"en": "True enough. He'll turn up eventually—somehow, I just know it.",
+"normal": "É verdade. Ele vai acabar aparecendo... de algum jeito, eu simplesmente sei.",
+"humorado": "É verdade. Ele vai acabar aparecendo... de algum jeito, eu simplesmente sei. Ele sempre aparece. Geralmente com uma proposta e uma faca.",
+"tipo": "rodada5-bg",
+"estilo": "p2-nova",
+"base": "bg2-73948"
+},
+{
+"id": "r5-bg2-71752",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Elminster",
+"en": "I have to leave again soon, so I can't help you much. But I can help you a little, whether you like it or not. It's important that this all ends soon, but that doesn't mean I won't lift a finger over it.",
+"normal": "Preciso partir de novo em breve, então não posso ajudar muito. Mas posso ajudar um pouco, quer você goste ou não. É importante que tudo isto termine logo, mas isso não quer dizer que eu não vá mexer um dedo.",
+"humorado": "Preciso partir de novo em breve, então não posso ajudar muito. Mas posso ajudar um pouco, quer você goste ou não. É importante que tudo isto termine logo, mas isso não quer dizer que eu não vá mexer um dedo. Um dedo. Exatamente um.",
+"tipo": "rodada5-bg",
+"estilo": "p2-nova",
+"base": "bg2-71752"
+},
+{
+"id": "r5-bg2-71864",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Saemon Havarian",
+"en": "I brought <PRO_HIMHER>. But <PRO_HESHE> may be more than you can handle. I drugged this one once before... I owe <PRO_HIMHER> one.",
+"normal": "Eu o trouxe. Mas ele pode ser mais do que vocês conseguem dar conta. Já droguei este aqui uma vez... devo uma a ele.",
+"humorado": "Eu o trouxe. Mas ele pode ser mais do que vocês conseguem dar conta. Já droguei este aqui uma vez... devo uma a ele. Da última vez a dose era para cavalo. Desta vez eu trouxe para dragão.",
+"tipo": "rodada5-bg",
+"estilo": "p2-nova",
+"base": "bg2-71864"
+},
+{
+"id": "r5-bg2-27591",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Watchknight Aabir",
+"en": "He is the god of guardians, the Vigilant Watcher. Duty and trust can never be betrayed. You would know Helm's beneficence if his gaze fell on you.",
+"normal": "Ele é o deus dos guardiões, o Vigia Atento. O dever e a confiança nunca podem ser traídos. Você conheceria a bondade de Helm se o olhar dele caísse sobre você.",
+"humorado": "Ele é o deus dos guardiões, o Vigia Atento. O dever e a confiança nunca podem ser traídos. Você conheceria a bondade de Helm se o olhar dele caísse sobre você. Ele nunca pisca. Já testamos.",
+"tipo": "rodada5-bg",
+"estilo": "p2-mantida",
+"base": "bg2-27591"
+},
+{
+"id": "r5-bg2-40840",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Sir Alynar",
+"en": "Here! Here is the fight! I regret that I cannot join the fray, as I must report to the Order the enemy's numbers and tactics! Even if all my friends should fall, someone must live to report of this. ",
+"normal": "Aqui! A luta é aqui! Lamento não poder entrar na refrega, pois preciso relatar à Ordem o número e as táticas do inimigo! Mesmo que todos os meus amigos caiam, alguém precisa sobreviver para relatar isto.",
+"humorado": "Aqui! A luta é aqui! Lamento não poder entrar na refrega, pois preciso relatar à Ordem o número e as táticas do inimigo! Mesmo que todos os meus amigos caiam, alguém precisa sobreviver para relatar isto. Coincidentemente, eu.",
+"tipo": "rodada5-bg",
+"estilo": "p2-mantida",
+"base": "bg2-40840"
+},
+{
+"id": "r5-bg2-67197",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Boy",
+"en": "When I grow up, I want to be a pirate like Esamon!",
+"normal": "Quando eu crescer, quero ser um pirata igual ao Esamon!",
+"humorado": "Quando eu crescer, quero ser um pirata igual ao Esamon! Ele me prometeu um navio. Só preciso pagar adiantado.",
+"tipo": "rodada5-bg",
+"estilo": "p2-mantida",
+"base": "bg2-67197"
+},
+{
+"id": "r5-bg2-71847",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Saemon Havarian",
+"en": "Oh, I don't know. 100,000 gold? That'll get me a new ship. And, after all... it's not like you'll need gold where you're going, am I right?",
+"normal": "Ah, sei lá. 100.000 moedas de ouro? Isso me arranja um navio novo. E, afinal... não é como se você fosse precisar de ouro para onde está indo, certo?",
+"humorado": "Ah, sei lá. 100.000 moedas de ouro? Isso me arranja um navio novo. E, afinal... não é como se você fosse precisar de ouro para onde está indo, certo? Aceito Pix.",
+"tipo": "rodada5-bg",
+"estilo": "p2-mantida",
+"base": "bg2-71847"
+},
+{
+"id": "r5-bg2-71802",
+"jogo": "Baldur's Gate II",
+"contexto": "resposta do jogador",
+"en": "I don't care a whit about your investment. I have my own problems.",
+"normal": "Não dou a mínima para o seu investimento. Tenho meus próprios problemas.",
+"humorado": "Não dou a mínima para o seu investimento. Tenho meus próprios problemas. Tipo ser filho do deus do assassinato.",
+"tipo": "rodada5-bg",
+"estilo": "p2-mantida",
+"base": "bg2-71802"
+},
+{
+"id": "r5-bg2-66567",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Saemon Havarian",
+"en": "Er, now let's not do anything hasty, gentlemen. As you know, I could not have been involved, as I have only recently returned to Amkethran...",
+"normal": "Hã, ora, não vamos fazer nada precipitado, senhores. Como sabem, eu não poderia estar envolvido, pois só voltei a Amkethran há pouco tempo...",
+"humorado": "Hã, ora, não vamos fazer nada precipitado, senhores. Como sabem, eu não poderia estar envolvido, pois só voltei a Amkethran há pouco tempo... ...e tenho um álibi. Vários, na verdade. Escolham o que preferirem.",
+"tipo": "rodada5-bg",
+"estilo": "p2-mantida",
+"base": "bg2-66567"
+},
+{
+"id": "r5-bg2-2076",
+"jogo": "Baldur's Gate II",
+"contexto": "diálogo",
+"en": "Gain the services of Sir Sarles for the temple\n\nDawnbringer Sain has asked that I commission the master sculptor Sir Sarles to produce a work for the temple. I must procure illithium... a rare metal that he demands to work with... and also convince him to lower his outlandish fee. Other temples will be vying for his services as well. Sir Sarles can be found at the Jysstev estate in the southeast portion of the Government District.",
+"normal": "Conseguir os serviços de Sir Sarles para o templo\n\nO Portador da Aurora Sain pediu que eu encomendasse ao mestre escultor Sir Sarles uma obra para o templo. Preciso conseguir ilítio... um metal raro com o qual ele exige trabalhar... e também convencê-lo a baixar o seu preço absurdo. Outros templos também vão disputar os serviços dele. Sir Sarles pode ser encontrado na propriedade Jysstev, na parte sudeste do Distrito do Governo.",
+"humorado": "Conseguir os serviços de Sir Sarles para o templo\n\nO Portador da Aurora Sain pediu que eu encomendasse ao mestre escultor Sir Sarles uma obra para o templo. Preciso conseguir ilítio... um metal raro com o qual ele exige trabalhar... e também convencê-lo a baixar o seu preço absurdo. Outros templos também vão disputar os serviços dele. Sir Sarles pode ser encontrado na propriedade Jysstev, na parte sudeste do Distrito do Governo. Arte sacra, preço profano.",
+"tipo": "rodada5-bg",
+"estilo": "p2-mantida",
+"base": "bg2-2076"
+},
+{
+"id": "r5-bg2-67204",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Girl",
+"en": "Wizards have pointy hats. When I grow up, I want to be a wizard.",
+"normal": "Magos usam chapéu pontudo. Quando eu crescer, quero ser maga.",
+"humorado": "Magos usam chapéu pontudo. Quando eu crescer, quero ser maga. Ou feiticeira, que não precisa estudar.",
+"tipo": "rodada5-bg",
+"estilo": "p2-mantida",
+"base": "bg2-67204"
+},
+{
+"id": "r5-bg2-50027",
+"jogo": "Baldur's Gate II",
+"contexto": "diálogo",
+"en": "I know of Sir Keldorn. I do not doubt that he looks into this cult on his own. He is a veteran paladin of the Order, a fine warrior... if somewhat arrogant and over-pious. ",
+"normal": "Conheço Sir Keldorn. Não duvido que ele esteja investigando esse culto por conta própria. É um paladino veterano da Ordem, um ótimo guerreiro... ainda que um tanto arrogante e beato demais.",
+"humorado": "Conheço Sir Keldorn. Não duvido que ele esteja investigando esse culto por conta própria. É um paladino veterano da Ordem, um ótimo guerreiro... ainda que um tanto arrogante e beato demais. Coisa que eu, felizmente, não sou.",
+"tipo": "rodada5-bg",
+"estilo": "p2-mantida",
+"base": "bg2-50027"
+},
+{
+"id": "r5-bg2-71914",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Zakee Rafeha",
+"en": "Hmmm. I would direct you to an adventurer I know in the village for such information, one Faheed... but you killed him, as I understand it. A shame. He was a good man.",
+"normal": "Hmmm. Eu indicaria um aventureiro que conheço na vila para esse tipo de informação, um tal de Faheed... mas você o matou, pelo que sei. Uma pena. Era um bom homem.",
+"humorado": "Hmmm. Eu indicaria um aventureiro que conheço na vila para esse tipo de informação, um tal de Faheed... mas você o matou, pelo que sei. Uma pena. Era um bom homem. Vocês têm esse costume, não é?",
+"tipo": "rodada5-bg",
+"estilo": "p2-mantida",
+"base": "bg2-71914"
 }
 ]
