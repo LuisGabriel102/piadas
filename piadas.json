@@ -4168,5 +4168,77 @@
 "estilo": "pesada-curta",
 "base": "bg2-96103",
 "antes": "r9-bg2-96103"
+},
+{
+"id": "r11-bg2-22062",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Bodhi",
+"en": "And make your next visit earlier. I do not enjoy the sunlight. I have... very delicate skin.",
+"normal": "E venha mais cedo da próxima vez. Não gosto da luz do sol. Tenho a pele... muito delicada.",
+"humorado": "E venha mais cedo da próxima vez. Não gosto da luz do sol. Tenho a pele... muito delicada. E vocês, um pescoço muito bonito.",
+"tipo": "rodada11-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-22062",
+"antes": "r9-bg2-22062"
+},
+{
+"id": "r11-bg2-29590",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Amnian Bodyguard",
+"en": "I am an elite member of Amn's military, set to be the lord's personal bodyguard. Don't try anything.",
+"normal": "Sou membro de elite das forças armadas de Amn, designado como guarda-costas pessoal do lorde. Não tente nada.",
+"humorado": "Sou membro de elite das forças armadas de Amn, designado como guarda-costas pessoal do lorde. Não tente nada. Eu durmo com a mulher dele. Não vou perder esse emprego por sua causa.",
+"tipo": "rodada11-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-29590",
+"antes": "r9-bg2-29590"
+},
+{
+"id": "r11-bg2-26326",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Qadeel",
+"en": "Why... thank you, citizens, for saving me from those mongrels. To think I actually thought it was a good idea to keep them as strong deckhands. Ah well... a reward for your trouble.",
+"normal": "Ora... obrigado, cidadãos, por me salvarem daqueles vira-latas. E pensar que achei uma boa ideia manter aqueles brutos como marujos fortes. Ah, bem... uma recompensa pelo trabalho de vocês.",
+"humorado": "Ora... obrigado, cidadãos, por me salvarem daqueles vira-latas. E pensar que achei uma boa ideia manter aqueles brutos como marujos fortes. Ah, bem... uma recompensa pelo trabalho de vocês. E a viúva do contramestre, se quiserem.",
+"tipo": "rodada11-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-26326",
+"antes": "r9-bg2-26326"
+},
+{
+"id": "r11-bg2-25731",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Peasant",
+"en": "Me wife keeps naggin' me to go to the promenade and do some shoppin' for her. Ach, but 'tis such a far walk... maybe I'll go to the tavern and just say I was robbed, aye?",
+"normal": "A minha mulher vive me enchendo pra ir ao passeio fazer umas compras pra ela. Ah, mas é uma caminhada tão longa... talvez eu vá pra taverna e só diga que fui roubado, né?",
+"humorado": "A minha mulher vive me enchendo pra ir ao passeio fazer umas compras pra ela. Ah, mas é uma caminhada tão longa... talvez eu vá pra taverna e só diga que fui roubado, né? Ela nem vai estranhar: quem faz as compras com ela toda semana é o vizinho.",
+"tipo": "rodada11-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-25731",
+"antes": "r9-bg2-25731"
+},
+{
+"id": "r11-bg2-42805",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Bodhi",
+"en": "That said, he has certain things that I want. I cannot access much of his knowledge while he is incarcerated. I would have him released, and pliable to my will.",
+"normal": "Dito isso, ele tem certas coisas que eu quero. Não consigo acessar boa parte do conhecimento dele enquanto ele está preso. Quero que seja libertado, e dócil à minha vontade.",
+"humorado": "Dito isso, ele tem certas coisas que eu quero. Não consigo acessar boa parte do conhecimento dele enquanto ele está preso. Quero que seja libertado, e dócil à minha vontade. Família é assim: a gente se morde. Eu, literalmente.",
+"tipo": "rodada11-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-42805",
+"antes": "r9-bg2-42805"
+},
+{
+"id": "r11-bg2-21512",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Bodhi",
+"en": "I would offer an alternative. I would help you find your friend for... oh... 15,000 gold? It is a sizable amount less than the Shadow Thieves have asked for and, coincidentally, it is what you have now.",
+"normal": "Eu ofereço uma alternativa. Eu ajudaria você a encontrar a sua amiga por... ah... 15.000 moedas de ouro? É bem menos do que os Ladrões das Sombras pediram e, por coincidência, é exatamente o que você tem agora.",
+"humorado": "Eu ofereço uma alternativa. Eu ajudaria você a encontrar a sua amiga por... ah... 15.000 moedas de ouro? É bem menos do que os Ladrões das Sombras pediram e, por coincidência, é exatamente o que você tem agora. Ou de graça, se você me deixar provar um golinho.",
+"tipo": "rodada11-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-21512",
+"antes": "bg2-21512"
 }
 ]
