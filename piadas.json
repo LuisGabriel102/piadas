@@ -3122,7 +3122,8 @@
 "humorado": "Desespere-se, mortal, pois você perturbou o meu descanso. Mil anos dormindo, e quem me acorda é alguém de olho no meu baú.",
 "tipo": "rodada5-bg",
 "estilo": "p2-nova",
-"base": "bg2-48478"
+"base": "bg2-48478",
+"antes": "bg2-48478"
 },
 {
 "id": "r5-bg2-42975",
@@ -3133,7 +3134,8 @@
 "humorado": "Bem, isto deve ser divertido de assistir. Aposto dez moedas em quem está apanhando.",
 "tipo": "rodada5-bg",
 "estilo": "p2-nova",
-"base": "bg2-42975"
+"base": "bg2-42975",
+"antes": "bg2-42975"
 },
 {
 "id": "r5-bg2-67202",
@@ -3144,7 +3146,8 @@
 "humorado": "Se eu tivesse uma espada, o Balthazar me pagaria para entrar no exército dele! A mamãe diz que ele paga até o enterro.",
 "tipo": "rodada5-bg",
 "estilo": "p2-nova",
-"base": "bg2-67202"
+"base": "bg2-67202",
+"antes": "bg2-67202"
 },
 {
 "id": "r5-bg2-73948",
@@ -3155,7 +3158,8 @@
 "humorado": "É verdade. Ele vai acabar aparecendo... de algum jeito, eu simplesmente sei. Ele sempre aparece. Geralmente com uma proposta e uma faca.",
 "tipo": "rodada5-bg",
 "estilo": "p2-nova",
-"base": "bg2-73948"
+"base": "bg2-73948",
+"antes": "bg2-73948"
 },
 {
 "id": "r5-bg2-71752",
@@ -3166,7 +3170,8 @@
 "humorado": "Preciso partir de novo em breve, então não posso ajudar muito. Mas posso ajudar um pouco, quer você goste ou não. É importante que tudo isto termine logo, mas isso não quer dizer que eu não vá mexer um dedo. Um dedo. Exatamente um.",
 "tipo": "rodada5-bg",
 "estilo": "p2-nova",
-"base": "bg2-71752"
+"base": "bg2-71752",
+"antes": "bg2-71752"
 },
 {
 "id": "r5-bg2-71864",
@@ -3177,7 +3182,8 @@
 "humorado": "Eu o trouxe. Mas ele pode ser mais do que vocês conseguem dar conta. Já droguei este aqui uma vez... devo uma a ele. Da última vez a dose era para cavalo. Desta vez eu trouxe para dragão.",
 "tipo": "rodada5-bg",
 "estilo": "p2-nova",
-"base": "bg2-71864"
+"base": "bg2-71864",
+"antes": "bg2-71864"
 },
 {
 "id": "r5-bg2-27591",
@@ -3188,7 +3194,8 @@
 "humorado": "Ele é o deus dos guardiões, o Vigia Atento. O dever e a confiança nunca podem ser traídos. Você conheceria a bondade de Helm se o olhar dele caísse sobre você. Ele nunca pisca. Já testamos.",
 "tipo": "rodada5-bg",
 "estilo": "p2-mantida",
-"base": "bg2-27591"
+"base": "bg2-27591",
+"antes": "bg2-27591"
 },
 {
 "id": "r5-bg2-40840",
@@ -3199,7 +3206,8 @@
 "humorado": "Aqui! A luta é aqui! Lamento não poder entrar na refrega, pois preciso relatar à Ordem o número e as táticas do inimigo! Mesmo que todos os meus amigos caiam, alguém precisa sobreviver para relatar isto. Coincidentemente, eu.",
 "tipo": "rodada5-bg",
 "estilo": "p2-mantida",
-"base": "bg2-40840"
+"base": "bg2-40840",
+"antes": "bg2-40840"
 },
 {
 "id": "r5-bg2-67197",
@@ -3210,7 +3218,8 @@
 "humorado": "Quando eu crescer, quero ser um pirata igual ao Esamon! Ele me prometeu um navio. Só preciso pagar adiantado.",
 "tipo": "rodada5-bg",
 "estilo": "p2-mantida",
-"base": "bg2-67197"
+"base": "bg2-67197",
+"antes": "bg2-67197"
 },
 {
 "id": "r5-bg2-71847",
@@ -3221,7 +3230,8 @@
 "humorado": "Ah, sei lá. 100.000 moedas de ouro? Isso me arranja um navio novo. E, afinal... não é como se você fosse precisar de ouro para onde está indo, certo? Aceito Pix.",
 "tipo": "rodada5-bg",
 "estilo": "p2-mantida",
-"base": "bg2-71847"
+"base": "bg2-71847",
+"antes": "bg2-71847"
 },
 {
 "id": "r5-bg2-71802",
@@ -3232,7 +3242,8 @@
 "humorado": "Não dou a mínima para o seu investimento. Tenho meus próprios problemas. Tipo ser filho do deus do assassinato.",
 "tipo": "rodada5-bg",
 "estilo": "p2-mantida",
-"base": "bg2-71802"
+"base": "bg2-71802",
+"antes": "bg2-71802"
 },
 {
 "id": "r5-bg2-66567",
@@ -3243,7 +3254,8 @@
 "humorado": "Hã, ora, não vamos fazer nada precipitado, senhores. Como sabem, eu não poderia estar envolvido, pois só voltei a Amkethran há pouco tempo... ...e tenho um álibi. Vários, na verdade. Escolham o que preferirem.",
 "tipo": "rodada5-bg",
 "estilo": "p2-mantida",
-"base": "bg2-66567"
+"base": "bg2-66567",
+"antes": "bg2-66567"
 },
 {
 "id": "r5-bg2-2076",
@@ -3254,7 +3266,8 @@
 "humorado": "Conseguir os serviços de Sir Sarles para o templo\n\nO Portador da Aurora Sain pediu que eu encomendasse ao mestre escultor Sir Sarles uma obra para o templo. Preciso conseguir ilítio... um metal raro com o qual ele exige trabalhar... e também convencê-lo a baixar o seu preço absurdo. Outros templos também vão disputar os serviços dele. Sir Sarles pode ser encontrado na propriedade Jysstev, na parte sudeste do Distrito do Governo. Arte sacra, preço profano.",
 "tipo": "rodada5-bg",
 "estilo": "p2-mantida",
-"base": "bg2-2076"
+"base": "bg2-2076",
+"antes": "bg2-2076"
 },
 {
 "id": "r5-bg2-67204",
@@ -3265,7 +3278,8 @@
 "humorado": "Magos usam chapéu pontudo. Quando eu crescer, quero ser maga. Ou feiticeira, que não precisa estudar.",
 "tipo": "rodada5-bg",
 "estilo": "p2-mantida",
-"base": "bg2-67204"
+"base": "bg2-67204",
+"antes": "bg2-67204"
 },
 {
 "id": "r5-bg2-50027",
@@ -3276,7 +3290,8 @@
 "humorado": "Conheço Sir Keldorn. Não duvido que ele esteja investigando esse culto por conta própria. É um paladino veterano da Ordem, um ótimo guerreiro... ainda que um tanto arrogante e beato demais. Coisa que eu, felizmente, não sou.",
 "tipo": "rodada5-bg",
 "estilo": "p2-mantida",
-"base": "bg2-50027"
+"base": "bg2-50027",
+"antes": "bg2-50027"
 },
 {
 "id": "r5-bg2-71914",
@@ -3287,6 +3302,7 @@
 "humorado": "Hmmm. Eu indicaria um aventureiro que conheço na vila para esse tipo de informação, um tal de Faheed... mas você o matou, pelo que sei. Uma pena. Era um bom homem. Vocês têm esse costume, não é?",
 "tipo": "rodada5-bg",
 "estilo": "p2-mantida",
-"base": "bg2-71914"
+"base": "bg2-71914",
+"antes": "bg2-71914"
 }
 ]
