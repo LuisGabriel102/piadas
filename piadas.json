@@ -4096,5 +4096,77 @@
 "estilo": "olho-existente",
 "base": "bg2-9265",
 "antes": "bg2-9265"
+},
+{
+"id": "r10-bg2-98638",
+"jogo": "Baldur's Gate II",
+"contexto": "fala",
+"en": "It just happens sometimes.",
+"normal": "Só acontece às vezes.",
+"humorado": "Só acontece às vezes. Uma vez foi na cama. O coitado virou galinha.",
+"tipo": "rodada10-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-98638",
+"antes": "r9-bg2-98638"
+},
+{
+"id": "r10-bg2-22046",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Bodhi",
+"en": "You have arrived, but all is not well. Your employers ask you to collect 20,000 gold; I will deal for 15,000, so return when you have your spending under control.",
+"normal": "Você chegou, mas nem tudo está bem. Os seus empregadores pedem que você junte 20.000 moedas de ouro; eu negocio por 15.000, então volte quando tiver os seus gastos sob controle.",
+"humorado": "Você chegou, mas nem tudo está bem. Os seus empregadores pedem que você junte 20.000 moedas de ouro; eu negocio por 15.000, então volte quando tiver os seus gastos sob controle. Menos bordel, mais poupança.",
+"tipo": "rodada10-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-22046",
+"antes": "r9-bg2-22046"
+},
+{
+"id": "r10-bg2-9265",
+"jogo": "Baldur's Gate II",
+"contexto": "fala",
+"en": "Boo says that he was just doing his job.",
+"normal": "O Boo diz que só estava fazendo o trabalho dele.",
+"humorado": "O Boo diz que só estava fazendo o trabalho dele. O trabalho dele é nos olhos.",
+"tipo": "rodada10-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-9265",
+"antes": "r9-bg2-9265"
+},
+{
+"id": "r10-bg2-34189",
+"jogo": "Baldur's Gate II",
+"contexto": "diário",
+"en": "Meeting with Valen's mistress\n\nA woman by the name of Valen has approached me, alluding that my current allies are untrustworthy and that her mistress can tell me more. She would not answer any of my questions, however, saying that her mistress would be the one to satisfy my curiosity.\n\nIf I am interested, I am to meet her mistress at night in the Graveyard District.",
+"normal": "Encontro com a senhora de Valen\n\nUma mulher chamada Valen me abordou, insinuando que os meus aliados atuais não são confiáveis e que a senhora dela pode me contar mais. Mas ela não respondeu a nenhuma das minhas perguntas, dizendo que a senhora dela é que satisfaria a minha curiosidade.\n\nSe eu tiver interesse, devo encontrar a senhora dela à noite, no Distrito do Cemitério.",
+"humorado": "Encontro com a senhora de Valen\n\nUma mulher chamada Valen me abordou, insinuando que os meus aliados atuais não são confiáveis e que a senhora dela pode me contar mais. Mas ela não respondeu a nenhuma das minhas perguntas, dizendo que a senhora dela é que satisfaria a minha curiosidade.\n\nSe eu tiver interesse, devo encontrar a senhora dela à noite, no Distrito do Cemitério. À noite, no cemitério, com uma desconhecida. Ou é armadilha, ou é o melhor encontro da minha vida.",
+"tipo": "rodada10-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-34189",
+"antes": "r9-bg2-34189"
+},
+{
+"id": "r10-bg2-42780",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Bodhi",
+"en": "I know, <CHARNAME>, that you are a child of Bhaal. Bhaal, among other things, was Lord of Murder. Irenicus has a fascination with death, so you were of interest.",
+"normal": "Eu sei, <CHARNAME>, que você é um filho de Bhaal. Bhaal, entre outras coisas, era o Senhor do Assassinato. Irenicus tem fascínio pela morte, então você despertou o interesse dele.",
+"humorado": "Eu sei, <CHARNAME>, que você é um filho de Bhaal. Bhaal, entre outras coisas, era o Senhor do Assassinato. Irenicus tem fascínio pela morte, então você despertou o interesse dele. Relaxa, querido. A minha família eu matei duas vezes.",
+"tipo": "rodada10-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-42780",
+"antes": "r9-bg2-42780"
+},
+{
+"id": "r10-bg2-96103",
+"jogo": "Baldur's Gate II",
+"contexto": "fala de Bodhi",
+"en": "Cursed wild mages... Kill them!",
+"normal": "Malditos magos desvairados... Matem-nos!",
+"humorado": "Malditos magos desvairados... Matem-nos! E guardem um pro jantar.",
+"tipo": "rodada10-pesada",
+"estilo": "pesada-curta",
+"base": "bg2-96103",
+"antes": "r9-bg2-96103"
 }
 ]
