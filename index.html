@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avalie as piadas</title>
+<style>
+  :root { --fundo:#14161c; --cartao:#1f232c; --texto:#eceef3; --fraco:#9aa1b2; --linha:#2e3440; --destaque:#ffcc4d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:14px 14px 40px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  h1 { font-size:20px; margin:0; }
+  .progresso { font-size:14px; color:var(--fraco); white-space:nowrap; }
+  .barra { height:6px; background:var(--linha); border-radius:3px; overflow:hidden; margin-bottom:14px; }
+  .barra > div { height:100%; background:var(--destaque); width:0; transition:width .3s; }
+  .cartao { background:var(--cartao); border:1px solid var(--linha); border-radius:14px; padding:16px; }
+  .jogo { display:inline-block; font-size:13px; font-weight:600; background:#2b3140; color:var(--destaque); padding:3px 10px; border-radius:20px; }
+  .contexto { font-size:14px; color:var(--fraco); margin:8px 0 0; }
+  .rotulo { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--fraco); margin:14px 0 4px; }
+  .normal { color:#c3c8d4; }
+  .humorado { font-size:21px; line-height:1.4; font-weight:500; }
+  details { margin-top:12px; }
+  summary { cursor:pointer; font-size:13px; color:var(--fraco); }
+  .en { font-size:15px; color:#aab0bf; margin-top:6px; font-style:italic; }
+  .notas { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:16px; }
+  .notas button { background:#272c37; color:var(--texto); border:1px solid var(--linha); border-radius:12px; padding:10px 2px 8px; font-size:26px; cursor:pointer; }
+  .notas button small { display:block; font-size:11px; color:var(--fraco); margin-top:2px; }
+  .notas button.marcada { border-color:var(--destaque); background:#3a3420; }
+  .etiquetas { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .etiquetas label { font-size:13px; background:#262a33; border:1px solid var(--linha); border-radius:20px; padding:5px 10px; cursor:pointer; user-select:none; }
+  .etiquetas input { display:none; }
+  .etiquetas label.on { border-color:var(--destaque); color:var(--destaque); }
+  textarea { width:100%; margin-top:10px; background:#181b22; color:var(--texto); border:1px solid var(--linha); border-radius:10px; padding:10px; font:inherit; font-size:15px; min-height:52px; resize:vertical; }
+  .navegar { display:flex; justify-content:space-between; margin-top:12px; }
+  .navegar button { background:none; border:none; color:var(--fraco); font-size:15px; cursor:pointer; padding:8px 4px; }
+  .ajuda { font-size:14px; color:var(--fraco); margin:0 0 12px; }
+  .status { font-size:12px; color:var(--fraco); text-align:center; margin-top:16px; }
+  .fim { text-align:center; padding:30px 10px; }
+  .filtro { width:100%; margin-bottom:12px; background:var(--cartao); color:var(--texto); border:1px solid var(--linha); border-radius:10px; padding:9px 10px; font:inherit; font-size:15px; }
+  .peso { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px; }
+  .peso button { background:#262a33; color:var(--texto); border:1px solid var(--linha); border-radius:10px; padding:8px 4px; font-size:13px; cursor:pointer; }
+  .peso button.on { border-color:var(--destaque); color:var(--destaque); }
+  .nova { display:inline-block; font-size:12px; font-weight:700; background:#1f4d2e; color:#8ef0ad; padding:3px 9px; border-radius:20px; margin-left:6px; }
+  .antiga { font-size:15px; color:#9aa1b2; border-left:3px solid var(--linha); padding-left:10px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>😂 Avalie as piadas</h1>
+    <span class="progresso" id="progresso"></span>
+  </header>
+  <div class="barra"><div id="barra"></div></div>
+  <p class="ajuda" id="ajuda">Cada cartão é uma fala de jogo na versão <b>humorada</b>. Dê nota de 1 a 5 pela graça. As etiquetas e o comentário são opcionais. Sua nota chega sozinha para o Claude.</p>
+  <select class="filtro" id="filtro"></select>
+  <div id="area"></div>
+  <p class="status" id="status"></p>
+</main>
+<script>
+const TOPICO = 'https://ntfy.sh/piadas-c9637510fd2b8ea4';
+const ROSTOS = [['😐','sem graça'],['🙂','fraca'],['😄','ok'],['😂','boa'],['🤣','genial']];
+const ETIQUETAS = ['forçada','não entendi','longa demais','perdeu o sentido do jogo','quero mais assim'];
+const PESOS = [[-1,'🕊️ mais leve'],[0,'👌 peso certo'],[1,'🌶️ podia pesar mais']];
+let filtro = localStorage.getItem(LS('filtro')) || '';
+let pesoEscolhido = null;
+const LS = k => 'piadas_' + k;
+let piadas = [], ordem = [], pos = 0;
+let notas = JSON.parse(localStorage.getItem(LS('notas')) || '{}');
+let fila = JSON.parse(localStorage.getItem(LS('fila')) || '[]');
+let aparelho = localStorage.getItem(LS('aparelho'));
+if (!aparelho) { aparelho = Math.random().toString(36).slice(2, 8); localStorage.setItem(LS('aparelho'), aparelho); }
+
+function salvar() {
+  localStorage.setItem(LS('notas'), JSON.stringify(notas));
+  localStorage.setItem(LS('fila'), JSON.stringify(fila));
+  localStorage.setItem(LS('pos'), pos);
+}
+function status(t) { document.getElementById('status').textContent = t; }
+
+async function enviarFila() {
+  while (fila.length) {
+    try {
+      const r = await fetch(TOPICO, { method: 'POST', body: JSON.stringify(fila[0]) });
+      if (!r.ok) throw new Error(r.status);
+      fila.shift(); salvar();
+    } catch (e) { status('Sem internet agora: ' + fila.length + ' nota(s) guardada(s) para enviar depois.'); return; }
+  }
+  status(Object.keys(notas).length + ' nota(s) enviada(s) ✓');
+}
+// a cada 6 h reenvia tudo (o serviço guarda as mensagens por 12 h)
+function fotoCompleta() {
+  const ult = +localStorage.getItem(LS('foto')) || 0;
+  if (!Object.keys(notas).length || Date.now() - ult < 6 * 3600e3) return;
+  const itens = Object.entries(notas).map(([i, v]) => [i, v.n, v.e || [], v.c || '', v.p === undefined ? null : v.p]);
+  for (let k = 0; k < itens.length; k += 25) fila.push({ tipo: 'foto', a: aparelho, t: Date.now(), itens: itens.slice(k, k + 25) });
+  localStorage.setItem(LS('foto'), Date.now()); salvar();
+}
+
+function embaralhar(lista, semente) {
+  let s = semente; const r = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const a = lista.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const esc = t => (t || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(/\n/g, '<br>');
+
+function mostrar() {
+  const total = ordem.length, feitas = ordem.filter(i => notas[i]).length;
+  document.getElementById('progresso').textContent = feitas + ' de ' + total;
+  document.getElementById('barra').style.width = (100 * feitas / total) + '%';
+  const area = document.getElementById('area');
+  if (pos >= total) {
+    const falta = ordem.findIndex(i => !notas[i]);
+    if (falta >= 0) { pos = falta; return mostrar(); }
+    area.innerHTML = filtro
+      ? '<div class="cartao fim"><h2>Acabou este jogo! 🎉</h2><p>As notas foram enviadas. Escolha outro jogo na lista lá em cima.</p></div>'
+      : '<div class="cartao fim"><h2>Acabou! 🎉</h2><p>Todas as notas foram enviadas. Obrigado!</p><p>Quando aparecerem versões novas (🆕), elas surgem aqui primeiro.</p></div>';
+    return;
+  }
+  const p = piadas.find(x => x.id === ordem[pos]); const n = notas[p.id] || {};
+  pesoEscolhido = n.p === undefined ? null : n.p;
+  // rodada 2: versão reescrita; mostra a antiga e a nota que ela levou, para comparar
+  const velha = p.antes ? piadas.find(x => x.id === p.antes) : null;
+  const notaVelha = velha && notas[velha.id] ? ' — sua nota: ' + notas[velha.id].n : '';
+  area.innerHTML = `
+    <div class="cartao">
+      <span class="jogo">${esc(p.jogo)}</span>${p.antes ? '<span class="nova">🆕 versão nova</span>' : ''}
+      ${p.contexto ? `<p class="contexto">${esc(p.contexto)}</p>` : ''}
+      ${p.normal ? `<div class="rotulo">Versão normal</div><div class="normal">${esc(p.normal)}</div>` : ''}
+      ${velha ? `<div class="rotulo">Versão humorada antiga${notaVelha}</div><div class="antiga">${esc(velha.humorado)}</div>` : ''}
+      <div class="rotulo">${p.antes ? 'Versão humorada NOVA' : 'Versão humorada'}</div>
+      <div class="humorado">${esc(p.humorado)}</div>
+      ${p.en ? `<details><summary>Ver o original em inglês</summary><div class="en">${esc(p.en)}</div></details>` : ''}
+      <div class="notas">${ROSTOS.map((r, k) => `<button data-n="${k + 1}" class="${n.n === k + 1 ? 'marcada' : ''}">${r[0]}<small>${k + 1} · ${r[1]}</small></button>`).join('')}</div>
+      <div class="rotulo">Peso da piada (opcional)</div>
+      <div class="peso">${PESOS.map(([v, t]) => `<button data-p="${v}" class="${pesoEscolhido === v ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div class="etiquetas">${ETIQUETAS.map(e => `<label class="${(n.e || []).includes(e) ? 'on' : ''}"><input type="checkbox" value="${e}" ${(n.e || []).includes(e) ? 'checked' : ''}>${e}</label>`).join('')}</div>
+      <textarea id="coment" placeholder="Comentário (opcional): o que faria ela ficar engraçada?">${esc(n.c || '').replace(/<br>/g, '\n')}</textarea>
+      <div class="navegar"><button id="volta">← voltar</button><button id="pula">pular →</button></div>
+    </div>`;
+  area.querySelectorAll('.etiquetas label').forEach(l => l.addEventListener('click', ev => {
+    ev.preventDefault(); const c = l.querySelector('input'); c.checked = !c.checked; l.classList.toggle('on', c.checked);
+  }));
+  area.querySelectorAll('.peso button').forEach(b => b.addEventListener('click', () => {
+    const v = +b.dataset.p; pesoEscolhido = pesoEscolhido === v ? null : v;
+    area.querySelectorAll('.peso button').forEach(x => x.classList.toggle('on', +x.dataset.p === pesoEscolhido));
+  }));
+  area.querySelectorAll('.notas button').forEach(b => b.addEventListener('click', () => {
+    const et = [...area.querySelectorAll('.etiquetas input:checked')].map(c => c.value);
+    const c = document.getElementById('coment').value.trim();
+    notas[p.id] = { n: +b.dataset.n, p: pesoEscolhido, e: et, c, t: Date.now() };
+    fila.push({ tipo: 'nota', a: aparelho, i: p.id, n: +b.dataset.n, p: pesoEscolhido, e: et, c, t: Date.now() });
+    pos++; salvar(); enviarFila(); mostrar(); window.scrollTo(0, 0);
+  }));
+  document.getElementById('volta').onclick = () => { if (pos > 0) { pos--; salvar(); mostrar(); } };
+  document.getElementById('pula').onclick = () => { pos++; salvar(); mostrar(); };
+}
+
+fetch('piadas.json?v=' + Date.now()).then(r => r.json()).then(lista => {
+  piadas = lista;
+  // 6) escolher o jogo
+  const sel = document.getElementById('filtro');
+  const jogos = [...new Set(lista.map(p => p.jogo))].sort();
+  const contar = j => lista.filter(p => (!j || p.jogo === j) && !notas[p.id]).length;
+  const montarFiltro = () => {
+    sel.innerHTML = `<option value="">🎮 Todos os jogos (${contar('')} sem nota)</option>` +
+      jogos.map(j => `<option value="${esc(j)}">${esc(j)} (${contar(j)} sem nota)</option>`).join('');
+    if (!jogos.includes(filtro)) filtro = '';
+    sel.value = filtro;
+  };
+  montarFiltro();
+  let semente = +localStorage.getItem(LS('semente'));
+  if (!semente) { semente = 1 + Math.floor(Math.random() * 1e6); localStorage.setItem(LS('semente'), semente); }
+  const montarOrdem = () => {
+    const ids = lista.filter(p => !filtro || p.jogo === filtro);
+    // 8) versões novas (rodada 2) vêm primeiro
+    ordem = [...embaralhar(ids.filter(p => p.antes).map(p => p.id), semente),
+             ...embaralhar(ids.filter(p => !p.antes).map(p => p.id), semente)];
+    // recomeça na primeira piada sem nota (se entrarem piadas novas, a ordem muda e isso evita pular alguma)
+    pos = ordem.findIndex(i => !notas[i]); if (pos < 0) pos = ordem.length;
+  };
+  sel.onchange = () => { filtro = sel.value; localStorage.setItem(LS('filtro'), filtro); montarOrdem(); mostrar(); };
+  const mostrarAntigo = mostrar;
+  mostrar = () => { mostrarAntigo(); const v = sel.value; montarFiltro(); sel.value = v; };
+  montarOrdem();
+  fotoCompleta(); enviarFila(); mostrar();
+}).catch(() => { document.getElementById('area').textContent = 'Não consegui carregar as piadas. Recarregue a página.'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+piadas_coletadas.json
+notas.json
+*.py
+__pycache__/
