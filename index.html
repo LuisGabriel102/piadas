@@ -36,6 +36,7 @@
   .notas { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:16px; }
   .notas button { background:var(--botao); color:var(--texto); border:1px solid var(--linha); border-radius:12px; padding:10px 2px 8px; font-size:26px; cursor:pointer; }
   .notas button small { display:block; font-size:11px; color:var(--fraco); margin-top:2px; }
+  .notas button.naoentendi { grid-column:1/-1; font-size:16px; padding:9px 4px; }
   .notas button.marcada { border-color:var(--destaque); box-shadow:0 0 0 2px var(--destaque) inset; }
   .grade3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:6px; }
   .grade2 { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:6px; }
@@ -160,7 +161,7 @@ document.getElementById('modo').onchange = e => { modo = e.target.value; gravar(
 function perfilHTML() {
   const grupos = (campo, nomes) => {
     const g = {};
-    for (const [i, v] of Object.entries(notas)) { const p = porId[i]; if (!p) continue; const k = p[campo] || '?'; (g[k] = g[k] || []).push(v.n); }
+    for (const [i, v] of Object.entries(notas)) { const p = porId[i]; if (!p) continue; if (!v.n) continue; const k = p[campo] || '?'; (g[k] = g[k] || []).push(v.n); }
     return Object.entries(g).map(([k, l]) => ({ k: nomes[k] || k, m: l.reduce((a, b) => a + b, 0) / l.length, q: l.length })).sort((a, b) => b.m - a.m);
   };
   const linhas = l => l.map(x => `<tr><td>${esc(x.k)}</td><td style="width:40%"><div class="barrinha" style="width:${(x.m / 5) * 100}%"></div></td><td>${x.m.toFixed(1)} <small>(${x.q})</small></td></tr>`).join('');
@@ -170,7 +171,7 @@ function perfilHTML() {
   const fav = [...estilos, ...tipos].sort((a, b) => b.m - a.m).slice(0, 2).map(x => x.k);
   // (15) mesmo estilo em jogos diferentes
   const cruz = {};
-  for (const [i, v] of Object.entries(notas)) { const p = porId[i]; if (!p || !p.estilo) continue; const k = NOME_ESTILO[p.estilo] || p.estilo; ((cruz[k] = cruz[k] || {})[p.jogo] = cruz[k][p.jogo] || []).push(v.n); }
+  for (const [i, v] of Object.entries(notas)) { const p = porId[i]; if (!p || !p.estilo || !v.n) continue; const k = NOME_ESTILO[p.estilo] || p.estilo; ((cruz[k] = cruz[k] || {})[p.jogo] = cruz[k][p.jogo] || []).push(v.n); }
   const cruzHTML = Object.entries(cruz).filter(([, j]) => Object.keys(j).length >= 2).map(([k, j]) =>
     `<tr><td>${esc(k)}</td><td colspan="2">${Object.entries(j).map(([jg, l]) => `${esc(jg)}: <b>${(l.reduce((a, b) => a + b, 0) / l.length).toFixed(1)}</b>`).join(' · ')}</td></tr>`).join('');
   const vergonha = Object.values(notas).filter(v => v.v).length, memes = Object.values(notas).filter(v => v.m).length;
@@ -223,7 +224,7 @@ function mostrar() {
   rascunho = { p: n.p ?? null, s: n.s ?? null, m: !!n.m, v: !!n.v };
   const antigas = cadeia(p);
   const velha = antigas.length ? antigas[antigas.length - 1] : null;
-  const notaDe = x => notas[x.id] ? ` — sua nota: ${notas[x.id].n}` : '';
+  const notaDe = x => notas[x.id] ? (notas[x.id].n ? ` — sua nota: ${notas[x.id].n}` : ' — você: não entendi') : '';
   area.innerHTML = `
     <div class="cartao">
       <div class="selos"><span class="jogo">${esc(p.jogo)}</span>${p.antes ? '<span class="nova">🆕 versão nova</span>' : ''}<span class="selo">📏 piada ${tamanho(p)}</span></div>
@@ -234,7 +235,7 @@ function mostrar() {
       <div class="humorado">${esc(p.humorado)}</div>
       ${p.en ? `<details><summary>Ver o original em inglês</summary><div class="en">${esc(p.en)}</div></details>` : ''}
       ${antigas.length > 1 ? `<details><summary>📜 Histórico desta piada (${antigas.length + 1} versões)</summary><ol class="hist">${antigas.map(x => `<li>${esc(x.humorado)}${notaDe(x)}</li>`).join('')}<li><b>atual:</b> ${esc(p.humorado)}</li></ol></details>` : ''}
-      <div class="notas">${ROSTOS.map((r, k) => `<button data-n="${k + 1}" class="${n.n === k + 1 ? 'marcada' : ''}">${r[0]}<small>${k + 1} · ${r[1]}</small></button>`).join('')}</div>
+      <div class="notas">${ROSTOS.map((r, k) => `<button data-n="${k + 1}" class="${n.n === k + 1 ? 'marcada' : ''}">${r[0]}<small>${k + 1} · ${r[1]}</small></button>`).join('')}<button data-n="0" class="naoentendi ${n.n === 0 ? 'marcada' : ''}">🤔 não entendi <small style="display:inline">(0)</small></button></div>
       <div class="rotulo">Peso da piada (opcional)</div>
       <div class="grade3">${PESOS.map(([v, t]) => `<button data-peso="${v}" class="${rascunho.p === v ? 'on' : ''}">${t}</button>`).join('')}</div>
       <div class="rotulo">Precisa do jogo para entender? (opcional)</div>
@@ -304,7 +305,7 @@ function desfazer() {   // (3)
 // teclado no PC: 1-5 dá nota, setas navegam (só quando não está digitando)
 document.addEventListener('keydown', ev => {
   if (telaEspecial || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'SELECT') return;
-  if (ev.key >= '1' && ev.key <= '5' && ordem[pos]) darNota(porId[ordem[pos]], +ev.key);
+  if (ev.key >= '0' && ev.key <= '5' && ordem[pos]) darNota(porId[ordem[pos]], +ev.key);
   else if (ev.key === 'ArrowRight') { pos = Math.min(pos + 1, ordem.length); mostrar(); }
   else if (ev.key === 'ArrowLeft' && pos > 0) { pos--; mostrar(); }
 });
