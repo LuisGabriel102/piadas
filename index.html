@@ -94,6 +94,7 @@ const ler = (k, padrao) => { try { const v = localStorage.getItem(LS(k)); return
 const gravar = (k, v) => localStorage.setItem(LS(k), JSON.stringify(v));
 
 let piadas = [], porId = {}, ordem = [], pos = 0;
+let MAXR = 0;   // rodada mais nova (calculada ao carregar)
 let notas = ler('notas', {}), fila = ler('fila', []), historico = ler('historico', []);
 let filtro = ler('filtro', ''), modo = ler('modo', 'faltam'), ultimoTrio = ler('trio', 0);
 let aparelho = ler('aparelho', null);
@@ -137,21 +138,27 @@ function cadeia(p) {   // (24) histórico: segue o "antes" até a primeira vers�
   return c;
 }
 
+// ---------- rodadas: r6-... = rodada 6 ----------
+function rodada(p) { const m = /^r(\d+)-/.exec(p.id); return m ? +m[1] : 0; }
 // ---------- ordem / filtros (5, 6) ----------
 function montarFiltro() {
   const sel = document.getElementById('filtro');
   const jogos = [...new Set(piadas.map(p => p.jogo))].sort();
   const conta = j => piadas.filter(p => (!j || p.jogo === j) && (modo === 'rever' ? notas[p.id] : !notas[p.id])).length;
   const palavra = modo === 'rever' ? 'com nota' : 'sem nota';
-  sel.innerHTML = `<option value="">🎮 Todos os jogos (${conta('')} ${palavra})</option>` + jogos.map(j => `<option value="${esc(j)}">${esc(j)} (${conta(j)} ${palavra})</option>`).join('');
-  if (!jogos.includes(filtro)) filtro = '';
+  const nNovas = piadas.filter(p => rodada(p) === MAXR && (modo === 'rever' ? notas[p.id] : !notas[p.id])).length;
+  sel.innerHTML = (MAXR ? `<option value="__novas">🆕 Só as novas — rodada ${MAXR} (${nNovas} ${palavra})</option>` : '') +
+    `<option value="">🎮 Todos os jogos (${conta('')} ${palavra})</option>` + jogos.map(j => `<option value="${esc(j)}">${esc(j)} (${conta(j)} ${palavra})</option>`).join('');
+  if (!jogos.includes(filtro) && filtro !== '__novas') filtro = '';
   sel.value = filtro; document.getElementById('modo').value = modo;
 }
 function montarOrdem() {
   const sem = ler('semente', 0) || (() => { const s = 1 + Math.floor(Math.random() * 1e6); gravar('semente', s); return s; })();
-  let ids = piadas.filter(p => !filtro || p.jogo === filtro);
+  let ids = piadas.filter(p => !filtro || (filtro === '__novas' ? rodada(p) === MAXR : p.jogo === filtro));
   ids = ids.filter(p => modo === 'rever' ? notas[p.id] : !notas[p.id]);
-  ordem = [...embaralhar(ids.filter(p => p.antes).map(p => p.id), sem), ...embaralhar(ids.filter(p => !p.antes).map(p => p.id), sem)];
+  const rods = [...new Set(ids.filter(p => p.antes).map(rodada))].sort((a, b) => b - a);   // rodada mais nova primeiro
+  ordem = [...rods.flatMap(r => embaralhar(ids.filter(p => p.antes && rodada(p) === r).map(p => p.id), sem)),
+           ...embaralhar(ids.filter(p => !p.antes).map(p => p.id), sem)];
   pos = 0;
 }
 document.getElementById('filtro').onchange = e => { filtro = e.target.value; gravar('filtro', filtro); telaEspecial = null; montarOrdem(); mostrar(); };
@@ -227,7 +234,7 @@ function mostrar() {
   const notaDe = x => notas[x.id] ? (notas[x.id].n ? ` — sua nota: ${notas[x.id].n}` : ' — você: não entendi') : '';
   area.innerHTML = `
     <div class="cartao">
-      <div class="selos"><span class="jogo">${esc(p.jogo)}</span>${p.antes ? '<span class="nova">🆕 versão nova</span>' : ''}<span class="selo">📏 piada ${tamanho(p)}</span></div>
+      <div class="selos"><span class="jogo">${esc(p.jogo)}</span>${p.antes ? `<span class="nova">🆕 ${rodada(p) ? 'rodada ' + rodada(p) : 'versão nova'}</span>` : ''}<span class="selo">📏 piada ${tamanho(p)}</span></div>
       ${p.contexto ? `<p class="quem">🗣️ ${esc(p.contexto)}</p>` : ''}
       ${p.normal ? `<div class="rotulo">Versão normal</div><div class="normal">${esc(p.normal)}</div>` : ''}
       ${velha ? `<div class="rotulo">Versão humorada anterior${notaDe(velha)}</div><div class="antiga">${esc(velha.humorado)}</div>` : ''}
@@ -313,6 +320,8 @@ document.addEventListener('keydown', ev => {
 
 fetch('piadas.json?v=' + Date.now()).then(r => r.json()).then(lista => {
   piadas = lista; porId = Object.fromEntries(lista.map(p => [p.id, p]));
+  MAXR = Math.max(0, ...lista.map(rodada));
+  if (MAXR > ler('rodadaVista', 0)) { filtro = '__novas'; gravar('filtro', filtro); gravar('rodadaVista', MAXR); }   // rodada nova: abre direto nelas
   montarFiltro(); montarOrdem(); fotoCompleta(); enviarFila(); mostrar();
 }).catch(() => { document.getElementById('area').textContent = 'Não consegui carregar as piadas. Recarregue a página.'; });
 </script>
