@@ -119,7 +119,7 @@ function mandar(obj) { fila.push(Object.assign({ a: aparelho, t: Date.now() }, o
 function fotoCompleta() {   // a cada 6 h reenvia tudo (o serviço guarda 12 h)
   const ult = ler('foto', 0);
   if (!Object.keys(notas).length || Date.now() - ult < 6 * 3600e3) return;
-  const itens = Object.entries(notas).map(([i, v]) => [i, v.n, v.e || [], v.c || '', v.p ?? null, v.s ?? null, v.m ? 1 : 0, v.v ? 1 : 0]);
+  const itens = Object.entries(notas).map(([i, v]) => [i, v.n, v.e || [], v.c || '', v.p ?? null, v.s ?? null, v.m ? 1 : 0, v.v ? 1 : 0, v.b ? 1 : 0]);
   for (let k = 0; k < itens.length; k += 20) fila.push({ tipo: 'foto', a: aparelho, t: Date.now(), itens: itens.slice(k, k + 20) });
   gravar('foto', Date.now()); salvar();
 }
@@ -221,7 +221,7 @@ function mostrar() {
     return;
   }
   const p = porId[ordem[pos]]; const n = notas[p.id] || {};
-  rascunho = { p: n.p ?? null, s: n.s ?? null, m: !!n.m, v: !!n.v };
+  rascunho = { p: n.p ?? null, s: n.s ?? null, m: !!n.m, v: !!n.v, b: !!n.b };
   const antigas = cadeia(p);
   const velha = antigas.length ? antigas[antigas.length - 1] : null;
   const notaDe = x => notas[x.id] ? (notas[x.id].n ? ` — sua nota: ${notas[x.id].n}` : ' — você: não entendi') : '';
@@ -243,6 +243,7 @@ function mostrar() {
       <div class="alternas">
         <button class="alterna ${rascunho.m ? 'on' : ''}" data-alt="m">🏆 esta merece virar meme</button>
         <button class="alterna ${rascunho.v ? 'on' : ''}" data-alt="v">🙈 tão ruim que é boa</button>
+        <button class="alterna ${rascunho.b ? 'on' : ''}" data-alt="b">✏️ poderia ser melhor</button>
         ${ETIQUETAS.map(e => `<button class="alterna ${(n.e || []).includes(e) ? 'on' : ''}" data-et="${esc(e)}">${esc(e)}</button>`).join('')}
       </div>
       <textarea id="coment" placeholder="Comentário (opcional): o que faria ela ficar engraçada? Pode escrever a sua versão.">${esc(n.c || '').replace(/<br>/g, '\n')}</textarea>
@@ -267,7 +268,7 @@ function darNota(p, nota) {
   const area = document.getElementById('area');
   const e = [...area.querySelectorAll('[data-et].on')].map(b => b.dataset.et);
   const c = document.getElementById('coment').value.trim();
-  const novaNota = { n: nota, p: rascunho.p, s: rascunho.s, m: rascunho.m, v: rascunho.v, e, c, t: Date.now() };
+  const novaNota = { n: nota, p: rascunho.p, s: rascunho.s, m: rascunho.m, v: rascunho.v, b: rascunho.b, e, c, t: Date.now() };
   historico.push({ i: p.id, antes: notas[p.id] || null });   // (3) para desfazer
   if (historico.length > 50) historico.shift();
   notas[p.id] = novaNota;
